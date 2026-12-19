@@ -1,0 +1,55 @@
+{
+  "name": "dsh-window-controls",
+  "version": "1.2.0",
+  "type": "module",
+  "description": "Set the size and position of the DeepSeek Harness desktop window, apply presets, and remember the geometry for the next launch.",
+  "license": "MIT",
+  "author": "BylethCN",
+  "homepage": "https://github.com/BylethCN/dsh-window-controls#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BylethCN/dsh-window-controls.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BylethCN/dsh-window-controls/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "window",
+    "desktop",
+    "windows",
+    "geometry"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node test/client-load-test.mjs && node test/restore-boot-test.mjs && node test/restore-skip-test.mjs && node test/watch-remember-test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "agent.ps1",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}
