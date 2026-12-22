@@ -27,11 +27,21 @@
 
 ## 安装
 
-在 DSH 桌面版的 **插件** 页通过 **添加插件** 填入 `https://github.com/BylethCN/dsh-window-controls`（或选择一个本地仓库目录）。命令行方式：
+### 预构建发布包（推荐）
+
+每个版本都会附上预构建包：[dsh-window-controls.tgz](https://github.com/BylethCN/dsh-window-controls/releases/latest/download/dsh-window-controls.tgz)。插件市场会自动用这个预构建包安装——不需要安装 Git、克隆仓库或本地构建，只要下载时能通过 HTTPS 访问 GitHub。
+
+不走市场、手动安装时，下载上面的 `.tgz`，在 DSH 桌面版的 **插件 → 添加插件** 中选择它即可。这个包没有运行时依赖，也没有安装脚本。
+
+### 从源码安装
+
+从仓库安装时，pnpm 会用 Git 拉取源码，因此这条路径额外要求 `PATH` 里有 Git，并且能访问 GitHub。在 DSH 桌面版的 **插件** 页通过 **添加插件** 填入 `https://github.com/BylethCN/dsh-window-controls`（或选择一个本地仓库目录）。命令行方式：
 
 ```sh
 dsh plugin --profile desktop add https://github.com/BylethCN/dsh-window-controls
 ```
+
+如果 pnpm 对这个仓库报 `ERR_PNPM_GIT_FETCH_FAILED`，说明那台机器上 pnpm 无法用 Git 拉取（例如没装 Git，或者代理/防火墙挡住了 GitHub）。这是源码安装失败，不是插件本身出错：改用上面的预构建 `.tgz` 即可。
 
 如果 **设置 → 窗口** 还没出现，重启一次 DSH。插件页中该插件的条目也能进入这一设置页。
 

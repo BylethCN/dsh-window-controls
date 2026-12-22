@@ -27,11 +27,21 @@ Everything lives in **Settings → Window** inside the app. No terminal needed a
 
 ## Install
 
-In DSH Desktop open the **Plugins** page and add `https://github.com/BylethCN/dsh-window-controls` through **Add plugin** (or choose a local checkout folder). From the CLI:
+### Prebuilt release package (recommended)
+
+Every release ships a prebuilt archive: [dsh-window-controls.tgz](https://github.com/BylethCN/dsh-window-controls/releases/latest/download/dsh-window-controls.tgz). The plugin market installs this archive automatically — no Git installation, checkout or local build is needed, only HTTPS access to GitHub for the download.
+
+To install it by hand without the market, download that `.tgz` and add it through **Plugins → Add plugin** in DSH Desktop. The package has no runtime dependencies and no install scripts.
+
+### From source
+
+Installing from the repository makes pnpm fetch it with Git, so this form additionally requires Git on `PATH` and Git/HTTPS access to GitHub. In DSH Desktop open the **Plugins** page and add `https://github.com/BylethCN/dsh-window-controls` through **Add plugin** (or choose a local checkout folder). From the CLI:
 
 ```sh
 dsh plugin --profile desktop add https://github.com/BylethCN/dsh-window-controls
 ```
+
+If pnpm reports `ERR_PNPM_GIT_FETCH_FAILED` for this repository, pnpm could not fetch it with Git on that machine (for example Git is not installed, or a proxy/firewall blocks GitHub). That is a source-install failure, not a plugin error: install the prebuilt `.tgz` above instead.
 
 If **Settings → Window** does not appear yet, restart DSH once. The page is also reachable from the plugin's entry on the Plugins page.
 
