@@ -21,17 +21,23 @@ Everything lives in **Settings → Window** inside the app. No terminal needed a
 ## Requirements
 
 - **Windows** (Win32 calls through `powershell.exe`; nothing else is wired up).
-- **DeepSeek Harness Desktop 0.3.x** — developed and tested on `0.3.0-rc.4`; the manifest declares `engines.dsh: ^0.3.0-rc.4`.
+- **DeepSeek Harness Desktop 0.3.x or 0.4.x** — developed and tested on `0.3.0-rc.4` and `0.4.0-rc.1`; the manifest declares `engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`.
 - Windows PowerShell 5.1. The plugin invokes it with `-NoProfile -NonInteractive -ExecutionPolicy Bypass`; a machine policy that blocks `Bypass` would prevent window commands.
 - The desktop app only. A browser tab pointed at the web GUI has no desktop window to move, and the page says so.
 
 ## Install
 
-### Prebuilt release package (recommended)
+### From npm (recommended)
 
-Every release ships a prebuilt archive: [dsh-window-controls.tgz](https://github.com/BylethCN/dsh-window-controls/releases/latest/download/dsh-window-controls.tgz). The plugin market installs this archive automatically — no Git installation, checkout or local build is needed, only HTTPS access to GitHub for the download.
+`dsh-window-controls` is published on [npm](https://www.npmjs.com/package/dsh-window-controls). The plugin market picks it up automatically; from the CLI:
 
-To install it by hand without the market, download that `.tgz` and add it through **Plugins → Add plugin** in DSH Desktop. The package has no runtime dependencies and no install scripts.
+```sh
+dsh plugin --profile desktop add dsh-window-controls
+```
+
+### Prebuilt release package
+
+Every release also ships a prebuilt archive: [dsh-window-controls.tgz](https://github.com/BylethCN/dsh-window-controls/releases/latest/download/dsh-window-controls.tgz). If npm is unreachable, the plugin market installs this archive automatically — no Git installation, checkout or local build is needed. To install it by hand without the market, download that `.tgz` and add it through **Plugins → Add plugin** in DSH Desktop. The package has no runtime dependencies and no install scripts.
 
 ### From source
 
@@ -104,6 +110,8 @@ Requires Node.js 24+. `npm test` loads the client bundle with a stub module load
 `npm pack --dry-run` lists exactly the runtime files shipped in the package.
 
 The real window path was verified on Windows with DSH Desktop 0.3.0-rc.4: startup restore after a cold restart, hot reload untouched, manual apply/centre/preset/restore, and unauthenticated requests to `/window-bounds/api/state` rejected by the WebServer with `401`.
+
+Version 1.3.0 was also verified on DSH Desktop 0.4.0-rc.1: the plugin loaded against the new runtime, the `window-bounds` settings section was registered and active, the unauthenticated `/window-bounds/api/state` request returned `401`, the watcher started, and the window was moved to the remembered geometry with the agent.
 
 ## Uninstall
 

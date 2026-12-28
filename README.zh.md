@@ -21,17 +21,23 @@
 ## 运行要求
 
 - **Windows**（通过 `powershell.exe` 调用 Win32，其他平台未适配）。
-- **DeepSeek Harness 桌面版 0.3.x** —— 在 `0.3.0-rc.4` 上开发和实测；清单声明 `engines.dsh: ^0.3.0-rc.4`。
+- **DeepSeek Harness 桌面版 0.3.x 或 0.4.x** —— 在 `0.3.0-rc.4` 与 `0.4.0-rc.1` 上开发和实测；清单声明 `engines.dsh: ^0.3.0-rc.4 || ^0.4.0-rc.1`。
 - Windows PowerShell 5.1。插件用 `-NoProfile -NonInteractive -ExecutionPolicy Bypass` 调用；如果机器策略禁止 `Bypass`，窗口命令会失败。
 - 仅限桌面应用。浏览器标签页打开同一个 Web GUI 时没有可移动的桌面窗口，页面会直接说明。
 
 ## 安装
 
-### 预构建发布包（推荐）
+### 从 npm 安装（推荐）
 
-每个版本都会附上预构建包：[dsh-window-controls.tgz](https://github.com/BylethCN/dsh-window-controls/releases/latest/download/dsh-window-controls.tgz)。插件市场会自动用这个预构建包安装——不需要安装 Git、克隆仓库或本地构建，只要下载时能通过 HTTPS 访问 GitHub。
+`dsh-window-controls` 已发布到 [npm](https://www.npmjs.com/package/dsh-window-controls)。插件市场会自动识别；命令行方式：
 
-不走市场、手动安装时，下载上面的 `.tgz`，在 DSH 桌面版的 **插件 → 添加插件** 中选择它即可。这个包没有运行时依赖，也没有安装脚本。
+```sh
+dsh plugin --profile desktop add dsh-window-controls
+```
+
+### 预构建发布包
+
+每个版本也会附上预构建包：[dsh-window-controls.tgz](https://github.com/BylethCN/dsh-window-controls/releases/latest/download/dsh-window-controls.tgz)。如果 npm 不可达，插件市场会自动改用这个预构建包安装——不需要安装 Git、克隆仓库或本地构建。不走市场、手动安装时，下载上面的 `.tgz`，在 DSH 桌面版的 **插件 → 添加插件** 中选择它即可。这个包没有运行时依赖，也没有安装脚本。
 
 ### 从源码安装
 
@@ -104,6 +110,8 @@ dsh plugin --profile desktop add https://github.com/BylethCN/dsh-window-controls
 `npm pack --dry-run` 可以查看实际打包发布的运行时文件。
 
 真实窗口路径已在 Windows + DSH Desktop 0.3.0-rc.4 上验证：冷启动后恢复记忆、热重载不移动窗口、应用/居中/预设/恢复记忆各按钮，以及未认证访问 `/window-bounds/api/state` 被 WebServer 以 `401` 拒绝。
+
+1.3.0 也在 DSH Desktop 0.4.0-rc.1 上验证过：插件在新运行时中成功加载，`window-bounds` 设置分区已注册并处于 active 状态，未认证访问 `/window-bounds/api/state` 返回 `401`，watcher 正常启动，并通过 agent 把窗口设置为记忆的几何。
 
 ## 卸载
 

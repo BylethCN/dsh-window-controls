@@ -1,6 +1,6 @@
 {
   "name": "dsh-window-controls",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
   "description": "Set the size and position of the DeepSeek Harness desktop window, apply presets, and remember the geometry for the next launch.",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "geometry"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.3.0-rc.4 || ^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node test/client-load-test.mjs && node test/restore-boot-test.mjs && node test/restore-skip-test.mjs && node test/watch-remember-test.mjs"
